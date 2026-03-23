@@ -1,0 +1,48 @@
+<link rel="stylesheet" href="/static/style.css">
+
+<div class="navbar">
+    <h2>Panel Inmobiliario</h2>
+    <div class="menu">
+        <a href="/">Inicio</a>
+        <a href="#">Propiedades</a>
+        <a href="#">Sobre Nosotros</a>
+        <a href="#">Contacto</a>
+    </div>
+</div>
+
+<div class="container">
+
+<h3>Buscar propiedades</h3>
+<form action="/buscar">
+    <input type="text" name="ciudad" placeholder="Ciudad">
+    <button>Buscar</button>
+</form>
+
+<br>
+
+<a href="/agregar"><button>+ Nueva propiedad</button></a>
+
+<h3>Listado</h3>
+
+{% for p in propiedades %}
+<div class="card">
+    <div>
+        <h4>{{p['titulo']}}</h4>
+        <p>Ciudad: {{p['ciudad']}}</p>
+        <p>Precio: ${{p['precio']}}</p>
+    </div>
+
+    {% if p['imagen'] %}
+        <img src="{{ url_for('static', filename='uploads/' + p['imagen']) }}">
+    {% else %}
+        <p>Sin imagen</p>
+    {% endif %}
+</div>
+{% endfor %}
+
+</div>
+
+
+<footer>
+    <p>© 2026 Portal Inmobiliario - Proyecto Demo</p>
+</footer>
